@@ -28,6 +28,7 @@ jobs:
           cache-dependency-path: |
             webllm-agentic-loop/package-lock.json
             webllm-agent-canvas/package-lock.json
+            webllm-browser-rag/package-lock.json
 
       - name: Build webllm-agentic-loop
         working-directory: webllm-agentic-loop
@@ -41,11 +42,18 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build webllm-browser-rag
+        working-directory: webllm-browser-rag
+        run: |
+          npm ci
+          npm run build
+
       - name: Assemble site
         run: |
-          mkdir -p gh-dist/loop gh-dist/canvas
+          mkdir -p gh-dist/loop gh-dist/canvas gh-dist/rag
           cp -r webllm-agentic-loop/dist/* gh-dist/loop/
           cp -r webllm-agent-canvas/dist/* gh-dist/canvas/
+          cp -r webllm-browser-rag/dist/* gh-dist/rag/
           cp pages/index.html gh-dist/index.html
           touch gh-dist/.nojekyll
 

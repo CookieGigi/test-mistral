@@ -67,7 +67,7 @@
     <main>
       <h1>WebLLM <span>Playground</span></h1>
       <p class="lede">
-        Two experiments built on <a style="color: var(--accent-2)" href="https://github.com/mlc-ai/web-llm">WebLLM</a>:
+        Experiments built on <a style="color: var(--accent-2)" href="https://github.com/mlc-ai/web-llm">WebLLM</a>:
         models run fully in your browser via WebGPU — no server, no API keys.
       </p>
       <div class="grid">
@@ -88,6 +88,15 @@
             The seed experiment: one editable text area is the entire context. Each run
             appends the model's output back into the same box, feeding on itself —
             with live tokenizer budget capped to the model's context window.
+          </p>
+        </a>
+        <a class="card" href="./rag/">
+          <span class="tag">browser rag · new</span>
+          <h2>Full RAG in the browser</h2>
+          <p>
+            A complete retrieval-augmented generation pipeline using only browser
+            capabilities: local embeddings, a vector store in IndexedDB, and answers
+            generated on-device via WebGPU. <em>(Skeleton — pipeline coming soon.)</em>
           </p>
         </a>
       </div>
